@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  .category-hero {
+    background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+    padding: 100px 0;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .category-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.3;
+  }
+
+  .category-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .category-hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .category-hero p {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .products-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.1);
+  }
+
+  .product-info {
+    padding: 25px;
+  }
+
+  .product-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    text-decoration: none;
+    display: block;
+  }
+
+  .product-title:hover {
+    color: #8B4513;
+  }
+
+  .product-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #8B4513;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 16px;
+    margin-top: 50px;
+  }
+
+  .empty-state h3 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+  }
+
+  .empty-state p {
+    color: #6c757d;
+    font-size: 1.1rem;
+  }
+
+  .featured-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+  }
+</style>
+
+<!-- Hero Section -->
+<section class="category-hero">
+  <div class="container">
+    <div class="category-hero-content">
+      <h1>👜 Bags & Accessories</h1>
+      <p>{{ category_description }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+  <div class="container">
+    {% if items %}
+      <div class="products-grid">
+        {% for item in items %}
+          <div class="product-card">
+            <a href="{{ item.get_absolute_url }}">
+              <img src="{{ item.image.url }}" alt="{{ item.title }}" class="product-image">
+            </a>
+            <div class="product-info">
+              <a href="{{ item.get_absolute_url }}" class="product-title">{{ item.title }}</a>
+              <div class="product-price">₹{{ item.price }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- Featured Bags Products with Images -->
+      <div class="featured-products">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" alt="Leather Handbag" class="product-image">
+          <div class="product-info">
+            <a href="{% url 'core:shop' %}" class="product-title">Premium Leather Handbag</a>
+            <div class="product-price">₹2,499</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=400&fit=crop" alt="Designer Tote Bag" class="product-image">
+          <div class="product-info">
+            <a href="{% url 'core:shop' %}" class="product-title">Designer Tote Bag</a>
+            <div class="product-price">₹1,899</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=400&h=400&fit=crop" alt="Backpack" class="product-image">
+          <div class="product-info">
+            <a href="{% url 'core:shop' %}" class="product-title">Stylish Backpack</a>
+            <div class="product-price">₹1,599</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=400&h=400&fit=crop" alt="Crossbody Bag" class="product-image">
+          <div class="product-info">
+            <a href="{% url 'core:shop' %}" class="product-title">Crossbody Bag</a>
+            <div class="product-price">₹1,299</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=400&fit=crop" alt="Clutch Bag" class="product-image">
+          <div class="product-info">
+            <a href="{% url 'core:shop' %}" class="product-title">Evening Clutch Bag</a>
+            <div class="product-price">₹999</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop" alt="Travel Bag" class="product-image">
+          <div class="product-info">
+            <a href="{% url 'core:shop' %}" class="product-title">Travel Duffel Bag</a>
+            <div class="product-price">₹2,199</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=400&h=400&fit=crop" alt="Satchel Bag" class="product-image">
+          <div class="product-info">
+            <a href="{% url 'core:shop' %}" class="product-title">Classic Satchel</a>
+            <div class="product-price">₹1,799</div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1594633313593-bab3825d0caf?w=400&h=400&fit=crop" alt="Messenger Bag" class="product-image">
+          <div class="product-info">
+            <a href="{% url 'core:shop' %}" class="product-title">Messenger Bag</a>
+            <div class="product-price">₹1,399</div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
+

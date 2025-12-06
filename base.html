@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  {% include "header.html" %}
+
+  <title>{% block head_title %}{% endblock %}</title>
+  {% block extra_head %} {% endblock %}
+  <style type="text/css">
+    .form-control {
+    display: block;
+    width: 100%;
+    height: calc(1.5em + .75rem + 2px);
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da !important;
+    border-radius: .25rem;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
+    /* Global Hover Effects */
+    .btn {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 20px rgba(0, 123, 255, 0.5);
+    }
+
+    .btn-dark:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Card Hover Effects */
+    .block2, .card, [class*="item"] {
+      transition: all 0.3s ease;
+    }
+
+    .block2:hover, .card:hover, [class*="item"]:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Image Hover Effects */
+    img {
+      transition: all 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    /* Link Hover Effects */
+    a {
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      text-decoration: none;
+    }
+
+    /* Input Hover Effects */
+    input[type="text"]:hover,
+    input[type="email"]:hover,
+    input[type="password"]:hover,
+    textarea:hover,
+    select:hover {
+      border-color: #667eea !important;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+
+    /* Alert Hover */
+    .alert {
+      transition: all 0.3s ease;
+    }
+
+    .alert:hover {
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Footer Hover Effects */
+    #footer-main a {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    #footer-main a::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: width 0.3s ease;
+    }
+
+    #footer-main a:hover::before {
+      width: 8px;
+    }
+
+    #footer-main a:hover {
+      transform: translateX(5px);
+      color: white !important;
+    }
+  </style>
+  <body class="animsition">
+    {% include "nav.html"%}
+    <div class="mt-2">
+      {% if messages %} {% for message in messages %}
+      <div
+        class="alert alert-{{ message.tags }} alert-dismissible fade show"
+        role="alert"
+      >
+        {{ message }}
+
+        <button
+          type="button"
+          class="close"
+          data-dismiss="alert"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </div>
+
+    {% endfor %} 
+    {% endif %} 
+
+    {% block content %} 
+    {% endblock content %}
+
+     {% block extra_body %} 
+     {% endblock %} 
+
+    {% include "footer.html"%} 
+    {% include "script.html"%}
+
+    {% block extra_scripts %}
+    {% endblock extra_scripts %}
+  </body>
+</html>

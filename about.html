@@ -1,0 +1,394 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  .about-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 100px 0;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+    opacity: 0.3;
+  }
+
+  .about-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .about-hero p {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .about-section {
+    padding: 80px 0;
+  }
+
+  .about-section:nth-child(even) {
+    background: #f8f9fa;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 20px;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+  }
+
+  .section-content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #6c757d;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .feature-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .feature-icon {
+    font-size: 3rem;
+    color: #667eea;
+    margin-bottom: 20px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 15px;
+  }
+
+  .feature-card p {
+    color: #6c757d;
+    line-height: 1.6;
+  }
+
+  .stats-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 80px 0;
+    color: white;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .stat-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+
+  .team-section {
+    padding: 80px 0;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .team-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+  }
+
+  .team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .team-image {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    color: white;
+  }
+
+  .team-info {
+    padding: 30px;
+    text-align: center;
+  }
+
+  .team-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+  }
+
+  .team-role {
+    color: #667eea;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+  }
+
+  .team-bio {
+    color: #6c757d;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 80px 0;
+    text-align: center;
+    color: white;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background: white;
+    color: #667eea;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: 30px;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: #764ba2;
+  }
+
+  @media (max-width: 768px) {
+    .about-hero h1 {
+      font-size: 2.5rem;
+    }
+
+    .about-hero p {
+      font-size: 1.1rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<!-- Hero Section -->
+<section class="about-hero">
+  <div class="container">
+    <div class="about-hero-content">
+      <h1>About Storehouse</h1>
+      <p>Your Trusted Partner in Quality Shopping Since 2020</p>
+    </div>
+  </div>
+</section>
+
+<!-- Our Story Section -->
+<section class="about-section">
+  <div class="container">
+    <h2 class="section-title">Our Story</h2>
+    <div class="section-content">
+      <p>
+        Storehouse was founded with a simple mission: to provide high-quality products 
+        at affordable prices while delivering exceptional customer service. What started 
+        as a small online store has grown into a trusted e-commerce platform serving 
+        thousands of satisfied customers worldwide.
+      </p>
+      <p style="margin-top: 20px;">
+        We believe that shopping should be easy, enjoyable, and accessible to everyone. 
+        That's why we've built a platform that combines cutting-edge technology with 
+        a personal touch, ensuring every customer feels valued and appreciated.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="about-section" style="background: #f8f9fa;">
+  <div class="container">
+    <h2 class="section-title">Why Choose Storehouse?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-shipping-fast"></i>
+        </div>
+        <h3>Fast Shipping</h3>
+        <p>Free worldwide delivery on orders over $100. Fast and reliable shipping to your doorstep.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Secure Shopping</h3>
+        <p>256-bit SSL encryption ensures your personal and payment information is always protected.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-undo"></i>
+        </div>
+        <h3>Easy Returns</h3>
+        <p>30-day return policy. If you're not satisfied, return it hassle-free for a full refund.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-headset"></i>
+        </div>
+        <h3>24/7 Support</h3>
+        <p>Our customer service team is always ready to help you with any questions or concerns.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-award"></i>
+        </div>
+        <h3>Quality Guaranteed</h3>
+        <p>We carefully curate every product to ensure it meets our high standards of quality.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-dollar-sign"></i>
+        </div>
+        <h3>Best Prices</h3>
+        <p>Competitive pricing with regular sales and exclusive deals for our loyal customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="container">
+    <h2 class="section-title" style="color: white;">Our Achievements</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10K+</div>
+        <div class="stat-label">Products Sold</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Countries Served</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4.8★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission Section -->
+<section class="about-section">
+  <div class="container">
+    <h2 class="section-title">Our Mission</h2>
+    <div class="section-content">
+      <p>
+        At Storehouse, we're committed to revolutionizing the online shopping experience. 
+        Our mission is to make quality products accessible to everyone while maintaining 
+        the highest standards of customer service and satisfaction.
+      </p>
+      <p style="margin-top: 20px;">
+        We continuously work to improve our platform, expand our product range, and 
+        enhance the shopping experience for our customers. Your trust and satisfaction 
+        are at the heart of everything we do.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ready to Start Shopping?</h2>
+    <p style="font-size: 1.2rem; opacity: 0.95; margin-bottom: 30px;">
+      Join thousands of satisfied customers and discover amazing products today!
+    </p>
+    <a href="{% url 'core:shop' %}" class="cta-button">Shop Now</a>
+  </div>
+</section>
+
+{% endblock %}
+
